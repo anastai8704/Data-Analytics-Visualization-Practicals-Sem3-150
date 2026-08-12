@@ -26,6 +26,6 @@ df["winner"] = df["winner"].replace({
 print(df["winner"].unique())
 
 # Save cleaned dataset
-df.to_csv("ipl_cleaned-pr-2.csv", index=False)
+df.to_csv("ipl_cleaned.csv", index=False)
 
 print("Cleaned Dataset Saved Successfully")

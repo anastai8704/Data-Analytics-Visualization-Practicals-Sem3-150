@@ -2,7 +2,7 @@ import pandas as pd
 
 # Read datasets
 df = pd.read_csv("ipl_matches.csv")
-teams = pd.read_csv("teams_info-pr-5.csv")
+teams = pd.read_csv("teams_info.csv")
 
 # Inner Join
 inner = pd.merge(df, teams, left_on="winner", right_on="team_name", how="inner")
