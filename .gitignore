@@ -1,0 +1,23 @@
+# Local secrets and environment overrides
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.pem
+*.p12
+*.pfx
+
+# OS and local logs
+.DS_Store
+Thumbs.db
+*.log
+
+# Local Python artifacts and explicitly private data
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+data/private/
+private_data/
