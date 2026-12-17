@@ -1,0 +1,35 @@
+name: Python syntax checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Parse Python source without executing exercises
+        run: |
+          python3 - <<'PY'
+          import ast
+          import pathlib
+          import tokenize
+          import subprocess
+          paths = subprocess.check_output(["git", "ls-files", "-z", "--", "*.py"]).decode().split("\0")
+          count = 0
+          for name in filter(None, paths):
+              with tokenize.open(name) as handle:
+                  ast.parse(handle.read(), filename=name)
+              print("Syntax OK:", name)
+              count += 1
+          if count == 0:
+              raise SystemExit("No tracked Python source found")
+          print("Validated", count, "Python files without running them.")
+          PY
